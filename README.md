@@ -4,22 +4,22 @@ A hands-on collection of Low-Level Design (LLD) and System Design implementation
 
 The objective is to design each system from first principles, implement a working version, test its behavior, document trade-offs, and progressively evolve it toward production-oriented architecture.
 
-## Chapters
+## System Designs
 
-| Chapter | Design | Category |
+| System | Category |
 |---|---|---|
-| 04 | [Rate Limiter](01_core_infrastructure/04_rate_limiter/README.md) | Core Infrastructure |
-| 05 | [Consistent Hashing](01_core_infrastructure/05_consistent_hashing/README.md) | Core Infrastructure |
-| 06 | [Key-Value Store](01_core_infrastructure/06_key_value_store/README.md) | Core Infrastructure |
-| 07 | [Unique ID Generator](01_core_infrastructure/07_unique_id_generator/README.md) | Core Infrastructure |
-| 08 | [URL Shortener](02_backend_services/08_url_shortener/README.md) | Backend Services |
-| 09 | [Web Crawler](02_backend_services/09_web_crawler/README.md) | Backend Services |
-| 10 | [Notification System](02_backend_services/10_notification_system/README.md) | Backend Services |
-| 11 | [News Feed](03_social_communication/11_news_feed/README.md) | Social & Communication |
-| 12 | [Chat System](03_social_communication/12_chat_system/README.md) | Social & Communication |
-| 13 | [Search Autocomplete](04_search_discovery/13_search_autocomplete/README.md) | Search & Discovery |
-| 14 | [YouTube](05_large_scale_platforms/14_youtube/README.md) | Large-Scale Platforms |
-| 15 | [Google Drive](05_large_scale_platforms/15_google_drive/README.md) | Large-Scale Platforms |
+| [Rate Limiter](01_core_infrastructure/04_rate_limiter/README.md) | Core Infrastructure |
+| [Consistent Hashing](01_core_infrastructure/05_consistent_hashing/README.md) | Core Infrastructure |
+| [Key-Value Store](01_core_infrastructure/06_key_value_store/README.md) | Core Infrastructure |
+| [Unique ID Generator](01_core_infrastructure/07_unique_id_generator/README.md) | Core Infrastructure |
+| [URL Shortener](02_backend_services/08_url_shortener/README.md) | Backend Services |
+| [Web Crawler](02_backend_services/09_web_crawler/README.md) | Backend Services |
+| [Notification System](02_backend_services/10_notification_system/README.md) | Backend Services |
+| [News Feed](03_social_communication/11_news_feed/README.md) | Social & Communication |
+| [Chat System](03_social_communication/12_chat_system/README.md) | Social & Communication |
+| [Search Autocomplete](04_search_discovery/13_search_autocomplete/README.md) | Search & Discovery |
+| [YouTube](05_large_scale_platforms/14_youtube/README.md) | Large-Scale Platforms |
+| [Google Drive](05_large_scale_platforms/15_google_drive/README.md) | Large-Scale Platforms |
 
 ## Engineering principles
 
@@ -56,7 +56,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-Each chapter is intentionally scaffolded, not pre-solved. The implementations are meant to be written and understood step by step.
+Each system is intentionally scaffolded, not pre-solved. The implementations are meant to be written and understood step by step.
 
 ## Repository structure
 
