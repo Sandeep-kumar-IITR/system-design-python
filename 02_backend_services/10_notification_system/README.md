@@ -1,4 +1,4 @@
-# Chapter 10: Notification System
+# Notification System
 
 ## Problem statement
 Deliver email/SMS/push with templates, retries, preferences, and delivery status.
