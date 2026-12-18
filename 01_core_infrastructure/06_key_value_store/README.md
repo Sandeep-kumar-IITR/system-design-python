@@ -1,4 +1,4 @@
-# Chapter 06: Key-Value Store
+# Key-Value Store
 
 ## 1. Problem statement
 
