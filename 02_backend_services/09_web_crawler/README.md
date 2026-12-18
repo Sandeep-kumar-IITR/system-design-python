@@ -1,4 +1,4 @@
-# Chapter 09: Web Crawler
+# Web Crawler
 
 ## Problem statement
 Crawl pages with frontier queues, deduplication, politeness, retries, and limits.
