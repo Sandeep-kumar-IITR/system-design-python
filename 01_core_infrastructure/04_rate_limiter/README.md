@@ -1,4 +1,4 @@
-# Chapter 04: Rate Limiter
+# Rate Limiter
 
 ## 1. Problem statement
 
