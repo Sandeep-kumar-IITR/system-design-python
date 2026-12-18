@@ -1,4 +1,4 @@
-# Chapter 08: URL Shortener
+# URL Shortener
 
 ## Problem statement
 Shorten URLs, resolve redirects, and handle collisions, expiration, and analytics.
