@@ -1,4 +1,4 @@
-# Chapter 07: Unique ID Generator in Distributed Systems
+# Unique ID Generator in Distributed Systems
 
 ## 1. Problem statement
 
