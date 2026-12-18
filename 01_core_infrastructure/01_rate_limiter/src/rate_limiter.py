@@ -1,5 +1,17 @@
-"""Core implementation for Chapter 04: Rate Limiter.
+"""Compatibility exports for the numbered core implementation."""
 
-Implement this module incrementally; keep business logic independent
-from external infrastructure where practical.
-"""
+from .step_01_rate_limiter import (
+    Clock,
+    Decision,
+    RateLimiter,
+    RateLimitPolicy,
+    TokenBucket,
+)
+
+__all__ = [
+    "Clock",
+    "Decision",
+    "RateLimitPolicy",
+    "RateLimiter",
+    "TokenBucket",
+]
