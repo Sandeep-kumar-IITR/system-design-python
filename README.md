@@ -1,49 +1,129 @@
 # System Design in Python
 
-A hands-on collection of Low-Level Design (LLD) and System Design implementations in Python.
+<p align="center">
+  <strong>Learn system design by building real-world systems from the ground up.</strong>
+  <br />
+  Beginner-friendly explanations · UML diagrams · Request flows · Python implementation roadmaps · Tests
+</p>
 
-The objective is to design each system from first principles, implement a working version, test its behavior, document trade-offs, and progressively evolve it toward production-oriented architecture.
+<p align="center">
+  <a href="#-system-designs">Explore systems</a> ·
+  <a href="#-how-to-use-this-repository">How to use</a> ·
+  <a href="#-recommended-learning-path">Learning path</a>
+</p>
 
-## System Designs
+---
 
-| System | Category |
+## What is this repository?
+
+This repository is a practical guide to understanding and implementing commonly used software systems with Python.
+
+Rather than jumping directly into complex distributed architectures, each system starts with a simple explanation and a minimal design. You then work through its components, request flow, implementation steps, tests, and the trade-offs involved in making it scale.
+
+**The goal is not just to read system-design answers. It is to understand the design well enough to build it.**
+
+## ✨ What each system guide includes
+
+Every system has its own README with a consistent, implementation-focused structure:
+
+| Section | What you will learn |
+|---|---|
+| Problem overview | What the system does and why it exists |
+| Requirements | Functional requirements and quality goals |
+| Core concepts | Main entities, responsibilities, and data models |
+| UML class diagram | How the main classes and components relate |
+| Flow diagram | How a request moves through the system |
+| Python interface | Suggested classes, methods, and contracts |
+| Implementation roadmap | Small, ordered steps to build the system |
+| Test cases | Normal behavior, edge cases, and failure scenarios |
+| Trade-offs | Complexity, limitations, and scaling decisions |
+| Extensions | Ideas for taking the basic version further |
+
+Diagrams use Mermaid and can be viewed directly on GitHub.
+
+## 📚 System designs
+
+Explore the systems in the suggested order below. Each title opens its implementation guide.
+
+### 01 · Core Infrastructure
+
+Foundational building blocks used by many backend and distributed systems.
+
+| # | System | Main concepts |
 |---|---|---|
-| [Rate Limiter](01_core_infrastructure/01_rate_limiter/README.md) | Core Infrastructure |
-| [Consistent Hashing](01_core_infrastructure/02_consistent_hashing/README.md) | Core Infrastructure |
-| [Key-Value Store](01_core_infrastructure/03_key_value_store/README.md) | Core Infrastructure |
-| [Unique ID Generator](01_core_infrastructure/04_unique_id_generator/README.md) | Core Infrastructure |
-| [URL Shortener](02_backend_services/01_url_shortener/README.md) | Backend Services |
-| [Web Crawler](02_backend_services/02_web_crawler/README.md) | Backend Services |
-| [Notification System](02_backend_services/03_notification_system/README.md) | Backend Services |
-| [News Feed](03_social_communication/01_news_feed/README.md) | Social & Communication |
-| [Chat System](03_social_communication/02_chat_system/README.md) | Social & Communication |
-| [Search Autocomplete](04_search_discovery/01_search_autocomplete/README.md) | Search & Discovery |
-| [YouTube](05_large_scale_platforms/01_youtube/README.md) | Large-Scale Platforms |
-| [Google Drive](05_large_scale_platforms/02_google_drive/README.md) | Large-Scale Platforms |
+| 01 | [Rate Limiter](01_core_infrastructure/01_rate_limiter/README.md) | Fixed window, token bucket, concurrency |
+| 02 | [Consistent Hashing](01_core_infrastructure/02_consistent_hashing/README.md) | Hash ring, virtual nodes, partitioning |
+| 03 | [Key-Value Store](01_core_infrastructure/03_key_value_store/README.md) | Storage engines, WAL, recovery |
+| 04 | [Unique ID Generator](01_core_infrastructure/04_unique_id_generator/README.md) | Distributed IDs, timestamps, sequence numbers |
 
-## Engineering principles
+### 02 · Backend Services
 
-- **Build incrementally:** start with a minimal working implementation; add complexity only when the core behavior is correct.
-- **Separate concerns:** keep domain logic independent from storage, transport, and external infrastructure where practical.
-- **Test behavior:** cover normal flows, edge cases, failure scenarios, and concurrency where relevant.
-- **Document decisions:** explain assumptions, APIs, data models, complexity, failure modes, and trade-offs.
-- **Avoid premature infrastructure:** begin in-memory and local; introduce databases, queues, caches, and distributed components when justified.
+Common services that power web applications and backend platforms.
 
-## Recommended workflow
+| # | System | Main concepts |
+|---|---|---|
+| 01 | [URL Shortener](02_backend_services/01_url_shortener/README.md) | Code generation, redirects, caching |
+| 02 | [Web Crawler](02_backend_services/02_web_crawler/README.md) | Queues, deduplication, workers, crawl policies |
+| 03 | [Notification System](02_backend_services/03_notification_system/README.md) | Queues, providers, retries, idempotency |
 
-1. Clarify functional and non-functional requirements.
-2. Identify entities, use cases, and invariants.
-3. Define APIs and class responsibilities.
-4. Draw UML class and sequence diagrams.
-5. Implement the simplest correct version in Python.
-6. Add unit tests and edge-case coverage.
-7. Analyze time/space complexity and bottlenecks.
-8. Introduce concurrency, persistence, and failure handling.
-9. Document scaling strategies and trade-offs.
+### 03 · Social & Communication
 
-## Quick start
+Systems that manage user-generated content and real-time communication.
+
+| # | System | Main concepts |
+|---|---|---|
+| 01 | [News Feed](03_social_communication/01_news_feed/README.md) | Fan-out, ranking, cursor pagination |
+| 02 | [Chat System](03_social_communication/02_chat_system/README.md) | Messaging, ordering, delivery, WebSockets |
+
+### 04 · Search & Discovery
+
+Systems that help users find information quickly.
+
+| # | System | Main concepts |
+|---|---|---|
+| 01 | [Search Autocomplete](04_search_discovery/01_search_autocomplete/README.md) | Trie, prefix search, ranking, top-k |
+
+### 05 · Large-Scale Platforms
+
+End-to-end platforms combining multiple infrastructure and backend concepts.
+
+| # | System | Main concepts |
+|---|---|---|
+| 01 | [YouTube-Style Video Platform](05_large_scale_platforms/01_youtube/README.md) | Uploads, transcoding, object storage, CDN |
+| 02 | [Google Drive-Style File Storage](05_large_scale_platforms/02_google_drive/README.md) | File metadata, permissions, versioning, object storage |
+
+## 🧭 Recommended learning path
+
+If you are new to system design, follow this progression:
+
+1. **Start with simple state and algorithms:** Rate Limiter, Consistent Hashing.
+2. **Understand persistence and identity:** Key-Value Store, Unique ID Generator.
+3. **Build common backend services:** URL Shortener, Web Crawler, Notification System.
+4. **Explore user-facing systems:** News Feed, Chat System, Search Autocomplete.
+5. **Combine the concepts:** YouTube-Style Video Platform, Google Drive-Style File Storage.
+
+You do not need to implement every advanced extension before moving to the next system. First make the basic version correct and testable.
+
+## 🛠️ How to use this repository
+
+For each system:
+
+1. Read the problem statement and requirements.
+2. Study the class diagram and request-flow diagram.
+3. Identify the responsibilities of each class.
+4. Implement the suggested interfaces in small steps.
+5. Write tests for normal cases and edge cases.
+6. Run the tests and fix failures.
+7. Review the trade-offs and attempt the extensions.
+
+### Quick start
+
+Requirements: Python 3.10+ recommended.
 
 ```bash
+git clone https://github.com/Sandeep-kumar-IITR/system-design-python.git
+cd system-design-python
+
 python -m venv .venv
 
 # Windows
@@ -56,19 +136,62 @@ pip install -r requirements.txt
 pytest
 ```
 
-Each system is intentionally scaffolded, not pre-solved. The implementations are meant to be written and understood step by step.
+Run commands from the repository root unless a system guide says otherwise.
 
-## Repository structure
+## 🧱 Engineering principles
+
+- **Start simple:** build a working local version before introducing distributed infrastructure.
+- **Keep responsibilities clear:** separate domain logic from APIs, storage, and external services.
+- **Design for testability:** inject clocks, repositories, queues, and providers where useful.
+- **Handle failure deliberately:** think about retries, timeouts, duplicate requests, and partial writes.
+- **Measure before optimizing:** identify actual bottlenecks before adding caches or complex architecture.
+- **Explain trade-offs:** every design choice has benefits, costs, and limitations.
+
+## 🗂️ Repository structure
 
 ```text
-01_core_infrastructure/
-02_backend_services/
-03_social_communication/
-04_search_discovery/
-05_large_scale_platforms/
-docs/
+system-design-python/
+├── 01_core_infrastructure/
+│   ├── 01_rate_limiter/
+│   ├── 02_consistent_hashing/
+│   ├── 03_key_value_store/
+│   └── 04_unique_id_generator/
+├── 02_backend_services/
+│   ├── 01_url_shortener/
+│   ├── 02_web_crawler/
+│   └── 03_notification_system/
+├── 03_social_communication/
+│   ├── 01_news_feed/
+│   └── 02_chat_system/
+├── 04_search_discovery/
+│   └── 01_search_autocomplete/
+├── 05_large_scale_platforms/
+│   ├── 01_youtube/
+│   └── 02_google_drive/
+├── docs/
+├── requirements.txt
+└── README.md
 ```
 
-## Status
+Each system directory contains its own guide and implementation workspace.
 
-This repository is a learning-in-public project. System implementations, diagrams, benchmarks, and design notes will be added progressively.
+## 📈 Project status
+
+- [x] Organize 12 system-design topics into learning categories.
+- [x] Create beginner-friendly guides for all 12 systems.
+- [x] Add UML class diagrams and request-flow diagrams to each guide.
+- [x] Document implementation roadmaps and test scenarios.
+- [ ] Complete the Python implementations system by system.
+- [ ] Add architecture benchmarks and advanced distributed-system extensions.
+
+This is a learning-in-public project. The guides describe the intended designs and implementation path; a design guide should not be mistaken for a completed production implementation.
+
+## 🤝 Contributions
+
+Suggestions, corrections, and improvements are welcome. If you find an unclear explanation or a missing edge case, feel free to open an issue or submit a pull request.
+
+When contributing, keep explanations approachable, include tests for behavior changes, and update relevant diagrams when the design changes.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
