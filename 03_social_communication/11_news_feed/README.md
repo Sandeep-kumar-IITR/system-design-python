@@ -1,4 +1,4 @@
-# Chapter 11: News Feed System
+# News Feed System
 
 ## Problem statement
 Build personalized feeds; compare fan-out-on-write/read, ranking, and pagination.
