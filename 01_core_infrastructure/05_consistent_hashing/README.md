@@ -1,4 +1,4 @@
-# Chapter 05: Consistent Hashing
+# Consistent Hashing
 
 ## 1. Problem statement
 
