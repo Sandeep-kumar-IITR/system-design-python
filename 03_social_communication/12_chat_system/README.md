@@ -1,4 +1,4 @@
-# Chapter 12: Chat System
+# Chat System
 
 ## Problem statement
 Support conversations, message ordering, receipts, presence, and reconnects.
