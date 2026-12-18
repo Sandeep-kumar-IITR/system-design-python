@@ -1,4 +1,4 @@
-# Chapter 14: YouTube
+# YouTube
 
 ## Problem statement
 Model upload, processing, metadata, playback delivery, engagement, and recommendations.
