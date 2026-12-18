@@ -1,4 +1,4 @@
-# Chapter 15: Google Drive
+# Google Drive
 
 ## Problem statement
 Model file transfer, metadata, folders, sharing, versioning, and synchronization.
