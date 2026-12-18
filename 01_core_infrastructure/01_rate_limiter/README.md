@@ -1,59 +1,118 @@
 # Rate Limiter
 
-## 1. Problem statement
+A rate limiter decides whether a request is allowed before the application does expensive work. It protects APIs from accidental bursts and abusive clients.
 
-Control request rates per client or resource. Start with fixed-window and token-bucket algorithms; later compare sliding-window approaches.
+## 1. Start with the idea
+
+Example: allow a user to make **5 requests in 10 seconds**. The sixth request in the same interval is rejected or asked to retry later.
+
+We will implement two algorithms:
+- **Fixed window:** count requests in fixed time buckets. Very simple, but a client can send a burst around a window boundary.
+- **Token bucket:** tokens refill over time. Each request consumes one token; a full bucket allows short bursts.
 
 ## 2. Requirements
 
-### Functional requirements
-- [ ] Define the primary user-facing operations.
-- [ ] Define validation and error behavior.
-- [ ] Define lifecycle and state transitions.
+**Functional:** identify a client, check a request, return allow/deny, report remaining capacity and retry time.
 
-### Non-functional requirements
-- [ ] Performance targets
-- [ ] Scalability expectations
-- [ ] Availability and consistency expectations
-- [ ] Security and privacy considerations
+**Quality goals:** predictable latency, bounded memory, thread safety, and a clear policy for unknown clients.
 
-## 3. Scope and assumptions
+**First version:** one Python process and in-memory state. Distributed coordination and Redis are later extensions.
 
-Write down what this implementation will and will not support.
+## 3. Main objects
 
-## 4. Core entities and data model
+| Object | Responsibility |
+|---|---|
+| `RateLimiter` | Public interface: check a request |
+| `RateLimitPolicy` | Capacity and refill/window settings |
+| `TokenBucket` | Tokens and last-refill timestamp for one client |
+| `Clock` | Supplies time; injectable for deterministic tests |
+| `Decision` | Allowed, remaining tokens, retry-after |
 
-Describe the entities, fields, relationships, and invariants.
+## 4. Class diagram
 
-## 5. API / public interface
+```mermaid
+classDiagram
+    class RateLimiter {
+      +allow(client_id) Decision
+    }
+    class RateLimitPolicy {
+      +capacity: int
+      +refill_rate: float
+    }
+    class TokenBucket {
+      +tokens: float
+      +last_refill: float
+      +refill(now)
+      +consume() bool
+    }
+    class Clock {
+      +now() float
+    }
+    class Decision {
+      +allowed: bool
+      +remaining: float
+      +retry_after: float
+    }
+    RateLimiter --> RateLimitPolicy
+    RateLimiter --> TokenBucket
+    RateLimiter --> Clock
+    RateLimiter ..> Decision
+```
 
-Document method signatures or API endpoints, request inputs, outputs, and errors.
+## 5. Request flow
 
-## 6. Low-level design
+```mermaid
+flowchart TD
+    A[Receive request] --> B[Find client bucket]
+    B --> C[Read current time]
+    C --> D[Refill tokens]
+    D --> E{At least one token?}
+    E -- Yes --> F[Consume one token]
+    F --> G[Allow request]
+    E -- No --> H[Calculate retry-after]
+    H --> I[Reject request]
+```
 
-Add class responsibilities, interfaces, and a class diagram here.
+## 6. Suggested Python interface
 
-## 7. High-level architecture
+```python
+@dataclass
+class Decision:
+    allowed: bool
+    remaining: float
+    retry_after: float
 
-Add component and data-flow diagrams here.
+class RateLimiter:
+    def allow(self, client_id: str) -> Decision:
+        ...
+```
 
-## 8. Implementation plan
+Use a dictionary keyed by client ID for the first implementation. Validate non-empty IDs and positive policy values.
 
-- [ ] Minimal in-memory implementation
-- [ ] Unit tests and edge cases
-- [ ] Error handling
-- [ ] Concurrency considerations
-- [ ] Persistence / external infrastructure (if applicable)
-- [ ] Performance improvements
+## 7. Implement in this order
 
-## 9. Trade-offs and alternatives
+1. Implement a fixed-window counter using an injected clock.
+2. Test requests just before and after a window boundary.
+3. Implement token refill: `tokens = min(capacity, tokens + elapsed * refill_rate)`.
+4. Consume one token only when available.
+5. Add a lock around read-modify-write operations.
+6. Add idle-client cleanup so the dictionary does not grow forever.
 
-Record the alternatives considered and why this design was selected.
+## 8. Tests to write
 
-## 10. Future improvements
+- First request is allowed; request over capacity is denied.
+- Tokens refill after time advances; bucket never exceeds capacity.
+- A full bucket permits a burst up to capacity.
+- Invalid policy and empty client ID are rejected.
+- Two threads cannot consume the same final token.
+- Retry-after is zero for allowed requests and positive when denied.
 
-List improvements that are intentionally left out of the first version.
+## 9. Run and extend
 
-## 11. How to run
+From the repository root: `pip install -r requirements.txt`, then `pytest`. Run the module using the entry point documented in `src/`.
 
-Add chapter-specific run instructions here.
+**Next extensions:** sliding-window log/counter, per-route policies, Redis-backed atomic operations, metrics, and HTTP middleware.
+
+## 10. Design trade-offs
+
+Fixed window is easiest to explain and cheap to store; token bucket offers smoother control and intentional bursts. A local dictionary is not globally accurate across multiple application instances. Do not claim distributed guarantees until shared atomic storage is added.
