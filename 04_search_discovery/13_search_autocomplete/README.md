@@ -1,4 +1,4 @@
-# Chapter 13: Search Autocomplete
+# Search Autocomplete
 
 ## Problem statement
 Suggest query completions using prefix indexes, ranking, caching, and updates.
