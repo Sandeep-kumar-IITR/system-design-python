@@ -8,18 +8,18 @@ The objective is to design each system from first principles, implement a workin
 
 | System | Category |
 |---|---|---|
-| [Rate Limiter](01_core_infrastructure/rate_limiter/README.md) | Core Infrastructure |
-| [Consistent Hashing](01_core_infrastructure/consistent_hashing/README.md) | Core Infrastructure |
-| [Key-Value Store](01_core_infrastructure/key_value_store/README.md) | Core Infrastructure |
-| [Unique ID Generator](01_core_infrastructure/unique_id_generator/README.md) | Core Infrastructure |
-| [URL Shortener](02_backend_services/url_shortener/README.md) | Backend Services |
-| [Web Crawler](02_backend_services/web_crawler/README.md) | Backend Services |
-| [Notification System](02_backend_services/notification_system/README.md) | Backend Services |
-| [News Feed](03_social_communication/news_feed/README.md) | Social & Communication |
-| [Chat System](03_social_communication/chat_system/README.md) | Social & Communication |
-| [Search Autocomplete](04_search_discovery/search_autocomplete/README.md) | Search & Discovery |
-| [YouTube](05_large_scale_platforms/youtube/README.md) | Large-Scale Platforms |
-| [Google Drive](05_large_scale_platforms/google_drive/README.md) | Large-Scale Platforms |
+| [Rate Limiter](01_core_infrastructure/01_rate_limiter/README.md) | Core Infrastructure |
+| [Consistent Hashing](01_core_infrastructure/02_consistent_hashing/README.md) | Core Infrastructure |
+| [Key-Value Store](01_core_infrastructure/03_key_value_store/README.md) | Core Infrastructure |
+| [Unique ID Generator](01_core_infrastructure/04_unique_id_generator/README.md) | Core Infrastructure |
+| [URL Shortener](02_backend_services/01_url_shortener/README.md) | Backend Services |
+| [Web Crawler](02_backend_services/02_web_crawler/README.md) | Backend Services |
+| [Notification System](02_backend_services/03_notification_system/README.md) | Backend Services |
+| [News Feed](03_social_communication/01_news_feed/README.md) | Social & Communication |
+| [Chat System](03_social_communication/02_chat_system/README.md) | Social & Communication |
+| [Search Autocomplete](04_search_discovery/01_search_autocomplete/README.md) | Search & Discovery |
+| [YouTube](05_large_scale_platforms/01_youtube/README.md) | Large-Scale Platforms |
+| [Google Drive](05_large_scale_platforms/02_google_drive/README.md) | Large-Scale Platforms |
 
 ## Engineering principles
 
